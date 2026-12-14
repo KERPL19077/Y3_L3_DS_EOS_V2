@@ -1,0 +1,82 @@
+Y3_L3_DS_EOS_V2 | The Query Console | Intro walkthrough script
+
+Where it plays: on the intro page, in the "How it works" player, before "Open the console".
+Parts: 7. Total voice: about 93 seconds (the film runs about 1.5 minutes with the animations).
+Voice: Windows text to speech, "Microsoft Hazel" (English, UK), slightly slow.
+
+The VOICE text is both the caption on screen and what the audio file says.
+If you record a new voice-over, keep the words the same, or change the caption in js/game.js to match.
+
+
+------------------------------------------------------------
+PART 1. Intro
+Audio file:  audio/walk-1.wav  (18.1 s)
+On screen:   The Query Console title card with the finished dashboard chart.
+             Three notes pop in one by one: "18 questions", "20 minutes, about", "1 practice first".
+VOICE:
+Welcome to The Query Console, your final Data Science challenge. There are 18 questions, and it takes about 20 minutes. First, you get one practice question. It is not marked.
+
+
+------------------------------------------------------------
+PART 2. Read
+Audio file:  audio/walk-2.wav  (11.7 s)
+On screen:   The game screen with an example question in the code editor.
+             The "Read the question first" note covers the answer tray while its timer fills.
+             A finger presses "I've read it" and the answer cards appear.
+VOICE:
+Each question appears in the editor. Read it first. The answer cards come out after a few seconds, or press I've read it.
+
+
+------------------------------------------------------------
+PART 3. Pick
+Audio file:  audio/walk-3.wav  (11.0 s)
+On screen:   A finger taps the first card ("Bar chart"). It is ticked and its words load into the console.
+VOICE:
+Some questions are true or false, and some have three answers. Tap the card you think is right, and it loads into the console.
+
+
+------------------------------------------------------------
+PART 4. Run
+Audio file:  audio/walk-4.wav  (11.6 s)
+On screen:   A finger taps a different card ("Line chart"), which replaces the first one in the console.
+             The finger then presses "Run". The button presses in and the first bar grows on the dashboard (1 of 18).
+VOICE:
+Changed your mind? Tap another card. When you are sure, press Run. After that, your answer is locked.
+
+
+------------------------------------------------------------
+PART 5. Order
+Audio file:  audio/walk-5.wav  (12.7 s)
+On screen:   An example: "Put the steps of a data project in order." Four steps: Clean the data, Collect the data, Share the results, Analyse the data.
+             A finger drags "Collect the data" to the top, then presses the up arrow on "Analyse the data".
+             The steps are now in order: Collect, Clean, Analyse, Share.
+VOICE:
+Some questions ask you to put steps in order. Drag a step up or down, or use the arrows. When the order looks right, press Run.
+
+
+------------------------------------------------------------
+PART 6. Chart
+Audio file:  audio/walk-6.wav  (13.4 s)
+On screen:   A big dashboard chart grows bar by bar, from 0 to 18, with a trend line drawn over each finished group.
+             Next to it, three stages tick off as each one fills: 1 Store (Break), 2 Query (Break), 3 Shape (Done!).
+VOICE:
+Every answer you run adds a bar to your dashboard. Six bars finish a stage: Store, Query and Shape. You get a short break after each stage.
+
+
+------------------------------------------------------------
+PART 7. Badge
+Audio file:  audio/walk-7.wav  (14.9 s)
+On screen:   "Your badge" with four badges popping in: Gold (85% and up), Silver (70% and up), Bronze (50% and up), Explorer (every finisher).
+             Then a button-style label appears: "Ready? Press Open the console".
+VOICE:
+At the end, you see your points and your badge. Harder questions earn more points. Read carefully, think like a data analyst, and press Open the console when you are ready.
+
+
+------------------------------------------------------------
+OTHER WORDS IN THE PLAYER
+
+Player label:        How it works
+Start button:        Watch how it works
+After a pause:       Carry on watching
+After the end:       Watch again
+Part names (bar):    Intro, Read, Pick, Run, Order, Chart, Badge

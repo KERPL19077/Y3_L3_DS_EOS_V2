@@ -1,0 +1,119 @@
+/* V2 The Query Console. Light steel blue = the room, dark navy = the code editor and the console,
+   white cards = the answers (teal, amber and pink strips), teal = the main button and the learner's choice. */
+:root{--bg:#e6eef7;--bar:#0f1d33;--ink:#10203a;--fill:#0d9488;--soft:#e3f6f3;--coin:#5eead4;--finger:#0d9488;--focus:#0d9488}
+.tool{border:3px solid #fff;border-radius:12px;background:none;color:#fff}
+.tool:hover{background:#21324f}
+.primary{border:5px solid var(--ink);border-radius:16px;background:var(--fill);color:#fff;box-shadow:0 9px 0 var(--ink)}
+.primary:not(:disabled):hover{background:#14a89b}
+.primary:not(:disabled):active,.locked .primary{transform:translateY(7px);box-shadow:0 2px 0 var(--ink)}
+.primary:disabled{background:#d5dee9;color:#4b5b73;border-color:#8796ab;box-shadow:0 9px 0 #8796ab}
+.lockslot .primary{font-size:48px;display:flex;align-items:center;justify-content:center;gap:18px}
+.lockslot .primary::before{content:"";width:0;height:0;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent currentColor}
+.tall .lockslot .primary{font-size:58px}
+dialog .primary{border-width:3px;box-shadow:0 4px 0 var(--ink);margin-bottom:4px}
+
+/* The code editor with the question */
+.editor{border-radius:18px;background:#142033;box-shadow:0 10px 0 rgba(16,32,58,.18)}
+.tabs{position:absolute;left:0;right:0;top:0;height:54px;display:flex;align-items:center;gap:10px;padding:0 18px;border-radius:18px 18px 0 0;background:#0b1422;color:#9fb1cc;font-size:22px;font-weight:800}
+.tabs i{width:16px;height:16px;border-radius:50%;background:#ef476f}
+.tabs i:nth-child(2){background:#ffb020}.tabs i:nth-child(3){background:#22c55e}
+.tabs b{margin-left:16px;padding:6px 18px;border-radius:10px 10px 0 0;background:#142033;color:#e8eefc;align-self:flex-end}
+.tabs span{margin-left:auto;padding:4px 16px;border-radius:999px;background:#ffb020;color:var(--ink);font-size:21px}
+.gutter{position:absolute;left:0;top:70px;bottom:16px;overflow:hidden;width:56px;text-align:right;font:700 20px/2 Consolas,"Courier New",monospace;color:#4a5d7c}
+.tall .tabs{height:64px;font-size:26px}.tall .tabs span{font-size:26px}.tall .gutter{top:84px;font-size:24px}
+.ask{color:#e8eefc;--code-bg:#0b1422;--code-ink:#7ee8d6}
+.ilm{color:#5eead4;font-family:Consolas,"Courier New",monospace;font-weight:700}
+.ilm::before{content:"-- "}
+.how{color:var(--ink)}
+
+/* Answer cards on a data tray */
+.tray{border-radius:18px;border:4px solid #c3d0df;background:linear-gradient(#dde6f1 2px,transparent 2px) 0 0/100% 40px,linear-gradient(90deg,#dde6f1 2px,transparent 2px) 0 0/60px 100%,#f6f9fc}
+.opt{color:var(--ink);transition:transform .15s}
+.opt>i,.opt>.face{position:absolute}
+.card{inset:0;border-radius:16px;background:#fff;border:4px solid #c3d0df;box-shadow:0 8px 0 rgba(16,32,58,.12)}
+.strip{left:4px;right:4px;top:4px;height:44px;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 3px,transparent 3px 46px),#14b8a6}
+.opt:nth-of-type(2) .strip{background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 3px,transparent 3px 46px),#f59e0b}
+.opt:nth-of-type(3) .strip{background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 3px,transparent 3px 46px),#ec4899}
+.tick{right:-14px;top:-14px;width:52px;height:52px;border-radius:50%;background:var(--fill);border:5px solid #fff;box-shadow:0 0 0 4px var(--ink);transform:scale(0);transition:transform .2s;z-index:2}
+.tick::after{content:"";position:absolute;left:13px;top:8px;width:12px;height:22px;border:solid #fff;border-width:0 6px 6px 0;transform:rotate(45deg)}
+.opt .face{inset:58px 18px 20px}
+.opt:hover .card{border-color:#9fb1cc}
+.opt.on{transform:translateY(-10px)}
+.opt.on .card{border-color:var(--fill);border-width:7px;box-shadow:0 14px 0 rgba(13,148,136,.25)}
+.opt.on .tick{transform:scale(1)}
+
+/* The console: the loaded answer waits here until Run */
+.console{border-radius:18px;background:#0d1726;border:6px solid #2a3a52;box-shadow:0 10px 0 rgba(16,32,58,.18)}
+.ctitle{position:absolute;left:22px;top:14px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;color:#9fb1cc}
+.ctitle i{width:14px;height:14px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e}
+.chint{position:absolute;left:28px;right:28px;top:50%;transform:translateY(-40%);font-weight:800;font-size:30px;line-height:1.3;color:#9fb1cc}
+.chint b{color:#ffb020}
+.tall .ctitle{font-size:30px}.tall .chint{font-size:38px}
+.box{padding:18px 22px;border-radius:10px;z-index:3}
+.box.empty{border:4px dashed #3a4d6a;color:#7d91b0;font-size:28px}
+.tall .box.empty{font-size:36px}
+.box.full{background:#0b1422;color:#7ee8d6;border:4px solid #1d6f69}
+.box.full>span::before{content:"> ";color:#ffb020}
+.box.late{animation:load .35s .25s backwards}
+@keyframes load{from{color:transparent;border-color:#3a4d6a}}
+.locked .box.full{animation:run .9s}
+@keyframes run{30%{background:#134e4a;box-shadow:0 0 30px #2dd4bf}}
+
+/* Steps to put in order: lines of a query plan */
+.row{border-radius:14px;color:var(--ink)}
+.row .line{inset:0;border-radius:14px;background:#fff;border:4px solid #c3d0df;box-shadow:0 5px 0 rgba(16,32,58,.12)}
+.row .grip{left:14px;top:50%;width:14px;height:30px;margin-top:-15px;background:radial-gradient(circle,#9fb1cc 3px,transparent 3.5px) 0 0/7px 10px}
+.row .num{width:48px;height:48px;margin-left:40px;border-radius:50%;background:var(--ink);color:#fff;font-size:26px}
+.row .face{padding:0 18px}
+.row .moves{margin-right:12px}
+.row .moves button{width:48px;height:48px;border-radius:12px;border:4px solid var(--ink);background:#fff;color:var(--ink)}
+.row .moves button:not(:disabled):hover{background:var(--soft)}
+.row.held .line{border-color:var(--fill);box-shadow:0 16px 26px rgba(16,32,58,.28)}
+.answered .row .line{border-left:12px solid var(--fill)}
+.tall .row .num{width:58px;height:58px;font-size:32px}
+.tall .row .moves button{width:60px;height:60px}
+
+/* "Read the question first" is a dark loading panel, inside the tray */
+.gate{border:5px solid var(--ink);border-radius:16px;background:#142033;color:#e8eefc;box-shadow:0 10px 0 rgba(16,32,58,.25)}
+.flat .gate{width:820px}
+.tall .gate{width:960px;flex-direction:row;text-align:left;font-size:38px;padding:28px 34px}
+.gate circle{stroke:#2a3a52}
+.gate .fill{stroke:#2dd4bf}
+.gate button{border-color:#2dd4bf;background:var(--fill);color:#fff}
+.gate button:disabled{background:#142033;border-color:#4a5d7c;color:#8da2c0}
+
+/* The dashboard */
+.progress{display:grid;place-items:center;padding:14px;border-radius:18px;background:#fff;border:4px solid #c3d0df}
+.progress svg{height:100%;max-width:100%;display:block}
+svg text{font-size:24px;font-weight:800;fill:var(--ink)}
+svg .lab{font-size:17px;fill:#8796ab}
+svg .lab.on{fill:var(--ink)}
+svg .ins{font-size:17px;fill:#fff}
+.bar.new{animation:grow .7s ease-out;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes grow{from{transform:scaleY(0)}}
+.trend.new{stroke-dasharray:300;animation:draw 1.2s .3s ease-out backwards}
+@keyframes draw{from{stroke-dashoffset:300}}
+.insight.new{animation:pop .5s .8s backwards;transform-box:fill-box;transform-origin:50% 50%}
+.steps .now svg{width:520px}
+.portrait .steps .now svg{width:640px}
+.steps svg,.wl-art svg,.wt-art svg{background:#fff;border-radius:22px;padding:14px;border:4px solid #c3d0df}
+
+/* Intro walkthrough */
+.walk-screen{border:16px solid #142033;border-radius:18px;background:#142033;box-shadow:0 10px 0 rgba(16,32,58,.18)}
+.walk-view{border-radius:6px}
+.walk-tag{background:#ffb020;border:4px solid var(--ink)}
+.walk-cap{background:#fff;border-radius:14px;border:4px solid #c3d0df;border-left:14px solid var(--fill)}
+.walk-cap .now{background:#ccfbf1;box-shadow:0 0 0 4px #ccfbf1}
+.walk-parts button{color:#5b6b82}
+.walk-parts i{background:#cfd9e6}
+.walk-parts .now span{color:var(--ink)}
+.walk-parts button:hover i{background:#b9c6d6}
+.wcard{background:linear-gradient(#dbe4ef 2px,transparent 2px) 0 0/100% 60px,linear-gradient(90deg,#dbe4ef 2px,transparent 2px) 0 0/60px 100%,var(--bg)}
+.wt-kicker{color:var(--fill)}
+.wt-notes li{border-radius:18px;background:#fff;border:5px solid #c3d0df;border-top:30px solid #14b8a6}
+.wt-notes li:nth-child(2){border-top-color:#f59e0b}
+.wt-notes li:nth-child(3){border-top-color:#ec4899}
+.wl-stages em{background:#ffb020}
+.wl-stages .on:nth-child(1) i{background:#14b8a6;color:#fff}
+.wl-stages .on:nth-child(2) i{background:#f59e0b;color:#fff}
+.wl-stages .on:nth-child(3) i{background:#ec4899;color:#fff}
